@@ -1,11 +1,11 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
     namespace = "tv.vaultt"; compileSdk = 36
-    defaultConfig { applicationId = "tv.vaultt.firetv"; minSdk = 23; targetSdk = 34; versionCode = 1; versionName = "1.0.0" }
+    defaultConfig { applicationId = "tv.vaultt.firetv"; minSdk = 23; targetSdk = 34; versionCode = 2; versionName = "1.0.1" }
     signingConfigs { create("rel") { val k = rootProject.file("keys/vaultt.jks"); if (k.exists()) { storeFile = k; storePassword = rootProject.file("keys/pass.txt").readText().trim(); keyAlias = "vaultt"; keyPassword = storePassword } } }
     buildTypes {
         debug { ndk { abiFilters += listOf("x86", "armeabi-v7a") } }
-        release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "rules.pro"); signingConfig = signingConfigs.getByName("rel"); ndk { abiFilters += if (project.hasProperty("emu")) listOf("x86") else listOf("armeabi-v7a", "arm64-v8a") } }
+        release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "rules.pro"); signingConfig = signingConfigs.getByName("rel"); ndk { abiFilters += if (project.hasProperty("emu")) listOf("x86") else listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64") } }
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }

@@ -130,10 +130,10 @@ object Sources {
     }
 
     class Stream(val url: String, val headers: Map<String, String>, val live: Boolean)
-    fun resolve(x: Item, ep: Ep?, cu: Prog?): Stream {
+    fun resolve(x: Item, ep: Ep?, cu: Prog?, alt: Boolean = false): Stream {
         if (cu == null) Jobs.file(x.key, ep?.id ?: "")?.let { return Stream(Uri.fromFile(it).toString(), emptyMap(), false) }; val p = db.playlist(x.pl) ?: throw IOException("That playlist was removed"); if (x.kind == "series" && ep == null) throw IOException("That episode is no longer available")
         if (p.type == "xtream") { val b = if (Conf.b("remoteUrls")) p.meta.optString("remote").ifEmpty { base(p.url) } else base(p.url); val up = "${enc(p.user)}/${enc(p.pass)}"
-            if (x.kind == "live") { if (cu != null) { val f = SimpleDateFormat("yyyy-MM-dd:HH-mm", Locale.US); f.timeZone = if (p.tz.isEmpty()) TimeZone.getTimeZone("UTC") else TimeZone.getTimeZone(p.tz); return Stream("$b/timeshift/$up/${(cu.stop - cu.start + 59) / 60}/${f.format(Date(cu.start * 1000))}/${x.sid}.ts", emptyMap(), false) }; return Stream("$b/live/$up/${x.sid}.${Conf.s("streamFormat")}", emptyMap(), true) }
+            if (x.kind == "live") { if (cu != null) { val f = SimpleDateFormat("yyyy-MM-dd:HH-mm", Locale.US); f.timeZone = if (p.tz.isEmpty()) TimeZone.getTimeZone("UTC") else TimeZone.getTimeZone(p.tz); return Stream("$b/timeshift/$up/${(cu.stop - cu.start + 59) / 60}/${f.format(Date(cu.start * 1000))}/${x.sid}.ts", emptyMap(), false) }; return Stream("$b/live/$up/${x.sid}.${Conf.s("streamFormat").let { if (!alt) it else if (it == "ts") "m3u8" else "ts" }}", emptyMap(), true) }
             return Stream("$b/${x.kind}/$up/${ep?.id ?: x.sid}.${ep?.ext ?: x.ext}", emptyMap(), false) }
         if (p.type == "plex") return Stream(mbase(p) + (ep?.url ?: x.url), mh(p) - "Accept", false); if (p.media) return Stream("${mbase(p)}/Videos/${ep?.id ?: x.sid}/stream?static=true", mapOf("X-Emby-Token" to Secret.dec(p.meta.optString("token"))), false)
         val ex = if (x.extra.isEmpty()) JSONObject() else JSONObject(x.extra); val h = HashMap<String, String>(); ex.optJSONObject("h")?.let { o -> for (k in o.keys()) h[k] = o.getString(k) }; var u = ep?.url ?: x.url
