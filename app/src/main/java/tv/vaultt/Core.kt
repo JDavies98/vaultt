@@ -53,7 +53,7 @@ object Conf {
     var profile get() = p.getString("prof", "me")!!; set(v) = p.edit().putString("prof", v).apply()
     var gone get() = JSONObject(p.getString("gone", "{}")!!); set(v) = p.edit().putString("gone", v.toString()).apply()
 }
-object Log { private val l = ArrayDeque<String>(); fun add(vararg a: Any?) { var s = a.joinToString("  "); synchronized(l) { for (h in hide) s = s.replace(h, "•••"); l.add(java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.UK).format(java.util.Date()) + "  " + s); if (l.size > 400) l.removeFirst() } }; val hide = HashSet<String>(); fun text() = synchronized(l) { l.toList() } }
+object Log { private val l = ArrayDeque<String>(); fun add(vararg a: Any?) { val s = a.joinToString("  "); synchronized(l) { l.add(java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.UK).format(java.util.Date()) + "  " + s); if (l.size > 400) l.removeFirst() } }; fun text(): List<String> { val h = db.playlists().flatMap { listOf(it.user, it.pass) }.filter { it.length > 2 }; return synchronized(l) { l.toList() }.map { s -> h.fold(s) { a, x -> a.replace(x, "•••") } } } }
 
 object Net {
     val UA get() = Conf.s("userAgent").trim().ifEmpty { "VLC/3.0.20 LibVLC/3.0.20" }
