@@ -8,7 +8,7 @@ This is an early test version, so expect some bugs.
 
 ## Install
 
-Download [Vaultt.apk](https://github.com/JDavies98/vaultt/releases/latest/download/Vaultt.apk), or enter that link in the Downloader app on your Fire TV. You will need to allow Downloader to install unknown apps. It needs Fire OS 6 (Android 6) or newer. Fire TV models that run Vega OS can't install it.
+Download [Vaultt.apk](https://github.com/JDavies98/vaultt/releases/latest/download/Vaultt.apk), or enter that link in the Downloader app on your Fire TV. You will need to allow Downloader to install unknown apps. It needs Fire OS 6 or newer, or Android 6 or newer on other boxes. Fire TV models that run Vega OS can't install it.
 
 ## Build
 
