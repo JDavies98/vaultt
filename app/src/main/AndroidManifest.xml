@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <application android:name=".App" android:label="Vaultt" android:icon="@mipmap/ic_launcher" android:banner="@drawable/banner" android:theme="@style/T" android:allowBackup="false" android:usesCleartextTraffic="true" android:largeHeap="true" android:hardwareAccelerated="true">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="landscape" android:configChanges="keyboard|keyboardHidden|navigation|screenSize|orientation|uiMode|density">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
+        </activity>
+        <activity android:name=".DetailActivity" android:screenOrientation="landscape" android:configChanges="keyboard|keyboardHidden|navigation|screenSize|orientation|uiMode|density" />
+        <activity android:name=".PlayerActivity" android:screenOrientation="landscape" android:configChanges="keyboard|keyboardHidden|navigation|screenSize|orientation|uiMode|density" />
+        <service android:name=".JobService" android:exported="false" android:foregroundServiceType="dataSync" />
+    </application>
+</manifest>
