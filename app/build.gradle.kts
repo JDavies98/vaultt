@@ -1,7 +1,7 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
     namespace = "tv.vaultt"; compileSdk = 36
-    defaultConfig { applicationId = "tv.vaultt.firetv"; minSdk = 23; targetSdk = 34; versionCode = 2; versionName = "1.0.1" }
+    defaultConfig { applicationId = "tv.vaultt.firetv"; minSdk = 23; targetSdk = 34; versionCode = 3; versionName = "1.0.2" }
     signingConfigs { create("rel") { val k = rootProject.file("keys/vaultt.jks"); if (k.exists()) { storeFile = k; storePassword = rootProject.file("keys/pass.txt").readText().trim(); keyAlias = "vaultt"; keyPassword = storePassword } } }
     buildTypes {
         debug { ndk { abiFilters += listOf("x86", "armeabi-v7a") } }
