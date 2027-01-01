@@ -1,0 +1,3 @@
+const { contextBridge, ipcRenderer } = require('electron');
+const api = Object.fromEntries(['pickFolder', 'saveFile', 'openPath', 'showItem', 'openExternal', 'fullscreen', 'keepAwake', 'titlebar', 'pip', 'pipBar'].map(k => [k, (...a) => ipcRenderer.invoke(k, ...a)]));
+contextBridge.exposeInMainWorld('vaultt', { ...api, pipMove: (x, y) => ipcRenderer.send('pipMove', x, y), onPip: f => { const g = (e, v) => f(v), c = () => f('close'); ipcRenderer.on('pip', g); ipcRenderer.on('pip-close', c); return () => { ipcRenderer.removeListener('pip', g); ipcRenderer.removeListener('pip-close', c); }; }, onFullscreen: f => { const g = (e, v) => f(v); ipcRenderer.on('fs', g); return () => ipcRenderer.removeListener('fs', g); } });

@@ -21,3 +21,7 @@ To sign a release, put your own keystore in `keys/vaultt.jks` (alias `vaultt`) a
 ## Licence
 
 GPL-3.0, see [LICENSE](LICENSE). Vaultt uses AndroidX Media3, OkHttp and Coil (Apache 2.0), the Jellyfin FFmpeg decoder for Media3 (GPL-3.0) and the Inter font (SIL Open Font License 1.1).
+
+## Windows version
+
+The source for the Windows app is in [`windows/`](windows/). Both versions are under the same GPL-3 licence.

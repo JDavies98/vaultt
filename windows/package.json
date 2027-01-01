@@ -1,0 +1,79 @@
+{
+  "name": "vaultt",
+  "version": "1.0.0",
+  "description": "TV and media player for Windows",
+  "main": "src/main/main.js",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node build.js && electron .",
+    "mock": "node test/mock.js",
+    "test": "node test/backend.js",
+    "dist": "node build.js && electron-builder --win"
+  },
+  "keywords": [],
+  "author": "Vaultt",
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "hls.js": "^1.7.5",
+    "mpegts.js": "^1.8.2",
+    "playwright-core": "^1.66.1",
+    "preact": "^11.3.0"
+  },
+  "dependencies": {
+    "sax": "^2.0.1"
+  },
+  "productName": "Vaultt",
+  "build": {
+    "appId": "tv.vaultt.player",
+    "productName": "Vaultt",
+    "files": [
+      "src/main/**",
+      "src/backend/**",
+      "src/brand.json",
+      "dist-ui/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/win/ffmpeg.exe",
+        "to": "ffmpeg.exe"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "artifactName": "Vaultt-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Vaultt-Portable-${version}.exe"
+    },
+    "electronLanguages": [
+      "en-GB",
+      "en-US"
+    ]
+  }
+}
